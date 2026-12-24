@@ -25,7 +25,7 @@ cd() {
 
 	_CD_STACK=("$PWD" "${_CD_STACK[@]}")
 	if ((${#_CD_STACK[@]} > CD_STACK_MAX)); then
-		unset _CD_STACK[${#_CD_STACK[@]}-1]
+		_CD_STACK=("${_CD_STACK[@]:0:CD_STACK_MAX}")
 	fi
 	_CD_STACK_PTR=0
 
